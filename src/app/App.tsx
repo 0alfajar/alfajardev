@@ -414,7 +414,13 @@ export default function App() {
           Certifications
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="border border-black/10 rounded-[24px] p-6">
+          <a
+            href="https://www.deeplearning.ai/certificates/5302635c-7435-4a47-89de-dbb84bdfaa4e"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="border border-black/10 rounded-[24px] p-6 hover:bg-black/5 transition-colors"
+            style={{ textDecoration: "none" }}
+          >
             <h3
               className="text-black mb-2"
               style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(26px, 2.2vw, 30px)", fontWeight: 500 }}
@@ -427,8 +433,14 @@ export default function App() {
             >
               DeepLearning.AI
             </p>
-          </div>
-          <div className="border border-black/10 rounded-[24px] p-6">
+          </a>
+          <a
+            href="https://www.deeplearning.ai/certificates/1afead11-a28b-414d-828e-aba3b36a70e2"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="border border-black/10 rounded-[24px] p-6 hover:bg-black/5 transition-colors"
+            style={{ textDecoration: "none" }}
+          >
             <h3
               className="text-black mb-2"
               style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(26px, 2.2vw, 30px)", fontWeight: 500 }}
@@ -441,8 +453,14 @@ export default function App() {
             >
               DeepLearning.AI
             </p>
-          </div>
-          <div className="border border-black/10 rounded-[24px] p-6">
+          </a>
+          <a
+            href="https://www.deeplearning.ai/certificates/726ddd0e-c572-47ed-9f06-8cb5a6f89f2e"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="border border-black/10 rounded-[24px] p-6 hover:bg-black/5 transition-colors"
+            style={{ textDecoration: "none" }}
+          >
             <h3
               className="text-black mb-2"
               style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(26px, 2.2vw, 30px)", fontWeight: 500 }}
@@ -455,8 +473,14 @@ export default function App() {
             >
               DeepLearning.AI
             </p>
-          </div>
-          <div className="border border-black/10 rounded-[24px] p-6">
+          </a>
+          <a
+            href="https://hakcipta.dgip.go.id/legal/c/MDk5ZjJjN2JiYjJjYTRhZGI4NDYyYmJkYzNlZTFjMzE="
+            target="_blank"
+            rel="noopener noreferrer"
+            className="border border-black/10 rounded-[24px] p-6 hover:bg-black/5 transition-colors"
+            style={{ textDecoration: "none" }}
+          >
             <h3
               className="text-black mb-2"
               style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(26px, 2.2vw, 30px)", fontWeight: 500 }}
@@ -469,7 +493,7 @@ export default function App() {
             >
               Neuro-Fuzzy Severity Classification Algorithm • Reg. EC002025169729
             </p>
-          </div>
+          </a>
         </div>
       </section>
 
