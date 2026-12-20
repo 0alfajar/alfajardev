@@ -136,7 +136,7 @@ function Hero() {
             <span className="font-hand absolute -left-2 top-[6%] -rotate-[6deg] text-[30px] leading-tight text-pen sm:-left-16 md:-left-24">
               that’s me!
             </span>
-            <ShortArrow className="absolute left-6 top-[13%] w-14 text-pen sm:-left-4 md:-left-10" />
+            <ShortArrow className="absolute left-10 top-[12%] w-16 -scale-x-100 rotate-[-12deg] text-pen sm:left-0 md:-left-4" />
 
             <span className="font-hand absolute -bottom-20 right-0 max-w-[17rem] rotate-[-2deg] text-right text-[27px] leading-tight text-pen">
               and this font? that’s my own handwriting
