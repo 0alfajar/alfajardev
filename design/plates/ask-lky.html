@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="plate.css">
+<style>
+  .crop { width: 1000px; height: 690px; overflow: hidden; position: relative; }
+  .crop img { position:absolute; width: 1540px; left: -270px; top: -60px; }
+  .mark { position:absolute; }
+</style></head>
+<body>
+  <div class="win" style="left:80px; top:150px; width:1000px">
+    <div class="bar"><i></i><i></i><i></i><span>ask-lee-kuan-yew</span></div>
+    <div class="crop"><img src="assets/lky-chat.png"></div>
+  </div>
+  <!-- invisible anchors over the screenshot for annotations -->
+  <div class="mark" id="cite" style="left:756px; top:830px; width:28px; height:30px"></div>
+  <div class="mark" id="q" style="left:110px; top:260px; width:880px; height:80px"></div>
+
+  <div class="note" id="n1" style="left:1150px; top:805px; width:400px">every claim links back to a real speech or interview</div>
+  <div class="note" id="n3" style="left:1150px; top:300px; width:420px; color:var(--ink)"><span class="hl">47 records, 1961 to 2011</span>
+    <div style="font-size:34px; color:var(--pen); margin-top:6px">National Archives of Singapore</div></div>
+
+  <script src="plate.js"></script>
+  <script>
+    annotate(() => {
+      circle("#cite", 12);
+      arrow("#n1", "#cite", { from: "l", to: "r", bend: -0.06, gap: 26 });
+    });
+  </script>
+</body></html>

@@ -1,557 +1,481 @@
-import imgHero from "../imports/Home/image-hero.webp";
-import imgProject1 from "../imports/image.webp";
-import imgProject2 from "../imports/image-1.webp";
-import imgProject3 from "../imports/image-4.webp";
-import imgProject4 from "../imports/image-3.webp";
-import imgSafarly from "../imports/image-safarly.webp";
-import imgMultimodal from "../imports/image-multimodal.webp";
-import imgCaptioning from "../imports/image-captioning.webp";
-import svgPaths from "../imports/Home/svg-vgjwxumayr";
+import { useCallback, useState } from "react";
+import portrait from "../imports/Home/portrait.webp";
+import {
+  CERTIFICATES,
+  EXPERIENCE,
+  FEATURED,
+  LINKS,
+  MORE_PROJECTS,
+  SKILL_GROUPS,
+  type FeaturedProject,
+  type MoreProject,
+} from "./data";
+import { MoonIcon, PenArrow, ProjectDoodle, Scribble, ShortArrow, SunIcon } from "./components/Doodles";
 
-function ArrowIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg className={`block ${className}`} fill="none" viewBox="0 0 38 38" width="38" height="38">
-      <path d={svgPaths.p180d4000} fill="black" />
-    </svg>
-  );
+const NAV = [
+  { href: "#work", label: "Work" },
+  { href: "#experience", label: "Experience", hideOnMobile: true },
+  { href: "#certificates", label: "Certificates", hideOnMobile: true },
+  { href: "#contact", label: "Contact" },
+];
+
+const wrap = "mx-auto w-full max-w-[1180px] px-5 sm:px-8 lg:px-12";
+const linkUnderline =
+  "underline decoration-line decoration-2 underline-offset-[5px] transition-[text-decoration-color,color] hover:decoration-pen hover:text-pen";
+
+function useTheme() {
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
+  const toggle = useCallback(() => {
+    setDark((prev) => {
+      const next = !prev;
+      document.documentElement.classList.toggle("dark", next);
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next ? "#191816" : "#ffffff");
+      try {
+        localStorage.setItem("theme", next ? "dark" : "light");
+      } catch {
+        /* storage blocked: theme just won't persist */
+      }
+      return next;
+    });
+  }, []);
+  return { dark, toggle };
 }
 
-function ProjectCard({
-  image,
-  title,
-  description,
-  tags,
-  bg = "white",
-  link,
-}: {
-  image: string;
-  title: string;
-  description?: string;
-  tags?: string[];
-  bg?: string;
-  link?: string;
-}) {
-  const content = (
-    <div className="flex flex-col gap-5 w-full">
-      <div
-        className="rounded-[32px] overflow-hidden flex items-center justify-center w-full"
-        style={{ height: "300px", background: bg === "black" ? "#000" : "transparent" }}
-      >
-        <img
-          src={image}
-          alt={title}
-          loading="lazy"
-          decoding="async"
-          className={`w-full h-full ${bg === "black" ? "object-contain p-8" : "object-cover"}`}
-        />
-      </div>
-      <div className="flex flex-col gap-4">
-        <div className="flex items-start gap-3">
-          <div className="shrink-0 w-10 h-10 flex items-center justify-center rotate-45 mt-1">
-            <ArrowIcon className="w-8 h-8" />
-          </div>
-          <div className="flex flex-col gap-2">
-            <span
-              className="text-black leading-tight"
-              style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(28px, 2.2vw, 32px)", fontWeight: 500 }}
-            >
-              {title}
-            </span>
-            {description && (
-              <p
-                className="text-black leading-relaxed"
-                style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(22px, 1.8vw, 26px)" }}
-              >
-                {description}
-              </p>
-            )}
-          </div>
-        </div>
-        {tags && tags.length > 0 && (
-          <div className="flex flex-wrap gap-2 ml-[52px]">
-            {tags.map((tag, index) => (
-              <span
-                key={index}
-                className="px-4 py-2 rounded-full bg-black/5 text-black"
-                style={{ fontSize: "clamp(18px, 1.5vw, 21px)", fontFamily: "'JarFont', sans-serif" }}
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
-      </div>
+function SectionTitle({ id, children, note }: { id: string; children: React.ReactNode; note?: string }) {
+  return (
+    <div className="mb-10 flex flex-wrap items-end gap-x-5 gap-y-1 md:mb-14">
+      <h2 id={id} className="font-hand text-[clamp(44px,6vw,72px)] leading-[1.05]">
+        {children}
+      </h2>
+      {note && <p className="font-hand pb-2 text-[28px] leading-tight text-pen">{note}</p>}
     </div>
   );
-
-  if (link) {
-    return (
-      <a
-        href={link}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="block hover:opacity-80 transition-opacity w-full"
-        style={{ textDecoration: "none" }}
-      >
-        {content}
-      </a>
-    );
-  }
-
-  return content;
 }
 
-
-export default function App() {
+function Header() {
+  const { dark, toggle } = useTheme();
   return (
-    <div className="min-h-screen bg-white" style={{ fontFamily: "'JarFont', sans-serif" }}>
-
-      {/* ── HERO ── */}
-      <section className="relative w-full overflow-hidden" style={{ height: "clamp(480px, 60vw, 700px)" }}>
-        <img src={imgHero} alt="Alfajar" fetchPriority="high" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/20" />
-
-        {/* Nav */}
-        <div className="absolute top-0 left-0 right-0 flex items-start justify-between px-8 py-6 md:px-14 md:py-8">
-          <span className="text-black text-xl" style={{ fontSize: "40px", fontWeight: 500 }}>Alfajar</span>
-          <p
-            className="text-black text-right opacity-90 max-w-[340px] leading-snug hidden md:block"
-            style={{ fontSize: "32px", fontWeight: 500 }}
-          >
-            Passionate AI/ML Engineer, dedicated to developing robust machine learning models, and
-            scalable software architectures
-          </p>
-        </div>
-
-        {/* Big title */}
-        <div className="absolute bottom-0 left-0 right-0 overflow-hidden pb-6">
-          <div className="flex w-max animate-marquee">
-            <h1
-              className="text-black whitespace-nowrap leading-none select-none pr-8 md:pr-16"
-              style={{ fontWeight: 500, fontSize: "clamp(64px, 14vw, 200px)" }}
-            >
-              AI/ML Engineer &amp; Software Developer
-            </h1>
-            <h1
-              className="text-black whitespace-nowrap leading-none select-none pr-8 md:pr-16"
-              style={{ fontWeight: 500, fontSize: "clamp(64px, 14vw, 200px)" }}
-            >
-              AI/ML Engineer &amp; Software Developer
-            </h1>
-          </div>
-        </div>
-      </section>
-
-      {/* ── ABOUT ── */}
-      <section className="px-8 py-16 md:px-14 md:py-20 max-w-[1400px] mx-auto">
-        <div className="flex flex-col md:flex-row items-start justify-between gap-10">
-          <p
-            className="text-black max-w-[620px] leading-relaxed"
-            style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(30px, 2.2vw, 36px)", fontWeight: 500 }}
-          >
-            Driven by a deep interest in artificial intelligence, I build complex algorithms and
-            data-driven solutions. I currently working on computer vision, extracting meaningful metrics
-            from complex datasets, and designing secure system architectures.
-          </p>
-          <div className="flex flex-col items-end gap-6 max-w-[380px]">
-            <p
-              className="text-[#616161] text-right leading-relaxed"
-              style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(28px, 1.6vw, 32px)", fontWeight: 300 }}
-            >
-              My expertise in building machine learning and engineering robust backend
-              infrastructures places me at the intersection of advanced data processing and software
-              development.
-            </p>
+    <header className="sticky top-0 z-30 border-b border-line/70 bg-paper/85 backdrop-blur-md">
+      <div className={`${wrap} flex h-16 items-center justify-between gap-4`}>
+        <a href="#top" className="font-hand text-[30px] leading-none" aria-label="Alfajar, back to top">
+          Alfajar
+        </a>
+        <nav aria-label="Sections" className="flex items-center gap-1 sm:gap-2">
+          {NAV.map((item) => (
             <a
-              href="https://www.linkedin.com/in/0alfajar/"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 group"
+              key={item.href}
+              href={item.href}
+              className={`${item.hideOnMobile ? "hidden md:inline-flex" : "inline-flex"} rounded-full px-3 py-1.5 text-[15px] font-medium text-muted transition-colors hover:bg-paper-2 hover:text-ink`}
             >
-              <span
-                className="text-black"
-                style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(28px, 1.8vw, 32px)" }}
-              >
-                More about me
-              </span>
-              <div className="w-10 h-10 rounded-full border border-black/20 flex items-center justify-center group-hover:bg-black/5 transition-colors">
-                <ArrowIcon className="w-5 h-5" />
-              </div>
+              {item.label}
+            </a>
+          ))}
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+            className="ml-1 grid h-10 w-10 place-items-center rounded-full border border-line text-ink transition-colors hover:bg-paper-2"
+          >
+            {dark ? <SunIcon /> : <MoonIcon />}
+          </button>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section aria-labelledby="hero-title" className={`${wrap} pt-12 pb-32 md:pt-20 md:pb-36`}>
+      <div className="grid items-center gap-14 md:grid-cols-[1.15fr_1fr] md:gap-10">
+        <div>
+          <h1 id="hero-title" className="font-hand text-[clamp(64px,9vw,124px)] leading-[0.95]">
+            Hi, I’m Alfajar.
+          </h1>
+          <p className="mt-6 text-[clamp(22px,2.2vw,28px)] font-medium leading-snug">
+            AI/ML engineer &amp; software developer.
+          </p>
+          <p className="mt-4 max-w-[34rem] text-[18px] text-muted">
+            I build computer vision models and RAG systems, from eye-disease screening to answering
+            questions about Indonesian law, and the backend systems that put them to work.
+          </p>
+
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <a
+              href="#work"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-[16px] font-medium text-paper transition-opacity hover:opacity-85"
+            >
+              See my work
+            </a>
+            <a
+              href={`mailto:${LINKS.email}`}
+              className="inline-flex h-12 items-center rounded-full border border-line px-6 text-[16px] font-medium transition-colors hover:border-ink"
+            >
+              Email me
             </a>
           </div>
         </div>
-      </section>
 
-      {/* ── SKILLS ── */}
-      <section className="px-8 pb-20 md:px-14 max-w-[1400px] mx-auto">
-        <h2
-          className="text-black leading-none mb-10"
-          style={{ fontSize: "clamp(48px, 7vw, 80px)", fontWeight: 500 }}
-        >
-          Skills & Technologies
-        </h2>
-        <div className="flex flex-wrap gap-3">
-          {[
-            "PyTorch",
-            "TensorFlow",
-            "Keras",
-            "Hugging Face",
-            "OpenCV",
-            "Vision Transformers",
-            "Computer Vision",
-            "Python",
-            "TypeScript",
-            "JavaScript",
-            "React",
-            "Next.js",
-            "FastAPI",
-            "PostgreSQL",
-            "Supabase",
-            "Docker",
-            "Git",
-            "GitHub",
-          ].map((skill) => (
-            <span
-              key={skill}
-              className="px-5 py-3 rounded-full bg-white border border-black/20 text-black"
-              style={{ fontSize: "clamp(22px, 1.8vw, 26px)", fontFamily: "'JarFont', sans-serif" }}
-            >
-              {skill}
+        {/* Annotated sketchbook portrait: the one loud element on the page */}
+        <figure className="relative mx-auto w-full max-w-[420px] md:max-w-[460px]">
+          <div className="relative rotate-[1.5deg] rounded-[6px] bg-white p-3 shadow-[0_1px_0_rgba(0,0,0,0.04),0_18px_40px_-18px_rgba(0,0,0,0.25)] ring-1 ring-black/5">
+            <span className="tape -top-3 left-6 -rotate-[8deg]" aria-hidden="true" />
+            <span className="tape -top-3 right-6 rotate-[6deg]" aria-hidden="true" />
+            <img
+              src={portrait}
+              width={720}
+              height={680}
+              alt="Crayon illustration of Alfajar smiling, wearing a brown t-shirt"
+              fetchPriority="high"
+              decoding="async"
+              className="block h-auto w-full"
+            />
+          </div>
+
+          <figcaption className="pointer-events-none">
+            <span className="font-hand absolute -left-2 top-[6%] -rotate-[6deg] text-[30px] leading-tight text-pen sm:-left-16 md:-left-24">
+              that’s me!
             </span>
+            <ShortArrow className="absolute left-6 top-[13%] w-14 text-pen sm:-left-4 md:-left-10" />
+
+            <span className="font-hand absolute -bottom-20 right-0 max-w-[17rem] rotate-[-2deg] text-right text-[27px] leading-tight text-pen">
+              and this font? that’s my own handwriting
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section aria-labelledby="about" className="border-t border-line">
+      <div className={`${wrap} grid gap-12 py-20 md:grid-cols-[1fr_1.25fr] md:gap-16 md:py-28`}>
+        <div>
+          <SectionTitle id="about">About</SectionTitle>
+          <div className="max-w-[36rem] space-y-5 text-[18px]">
+            <p>
+              I’m drawn to the part of AI where models meet messy, real data. Right now that means computer
+              vision on medical images, and retrieval systems that answer from real documents and show
+              their sources.
+            </p>
+            <p className="text-muted">
+              I also enjoy the engineering around the model. I’ve built REST backends, role-based access
+              systems and full-stack apps, so the work doesn’t stop at a notebook.
+            </p>
+            <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1.5 font-medium ${linkUnderline}`}>
+              More about me on LinkedIn
+              <PenArrow className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 className="font-hand mb-8 text-[34px] leading-none md:mt-4">What I work with</h3>
+          <dl className="divide-y divide-line border-y border-line">
+            {SKILL_GROUPS.map((group) => (
+              <div key={group.label} className="grid gap-3 py-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+                <dt className="text-[15px] font-medium text-muted">{group.label}</dt>
+                <dd className="flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <span
+                      key={item}
+                      translate="no"
+                      className="rounded-full bg-paper-2 px-3.5 py-1 text-[15px] ring-1 ring-line"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FeaturedCase({ project, flip }: { project: FeaturedProject; flip: boolean }) {
+  const { title, kind, description, plate, plateAlt, stats, tags, primary, code } = project;
+  return (
+    <article className="grid items-center gap-8 md:grid-cols-12 md:gap-12">
+      <a
+        href={primary.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={-1}
+        aria-hidden="true"
+        className={`group block overflow-hidden rounded-[22px] ring-1 ring-line md:col-span-7 ${flip ? "md:order-2" : ""}`}
+      >
+        <img
+          src={plate}
+          width={1600}
+          height={1000}
+          alt={plateAlt}
+          loading="lazy"
+          decoding="async"
+          className="block aspect-[16/10] w-full transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+        />
+      </a>
+
+      <div className={`md:col-span-5 ${flip ? "md:order-1" : ""}`}>
+        <p className="font-hand text-[28px] leading-none text-pen">{kind}</p>
+        <h3 className="mt-3 text-[clamp(26px,2.6vw,34px)] font-semibold leading-tight">{title}</h3>
+        <p className="mt-4 text-[17px] text-muted">{description}</p>
+
+        <dl className="mt-7 grid grid-cols-3 gap-4 border-y border-line py-5">
+          {stats.map((s) => (
+            <div key={s.label} className="flex flex-col-reverse justify-end gap-2">
+              <dt className="text-[13.5px] leading-snug text-muted">{s.label}</dt>
+              <dd className="text-[clamp(20px,2vw,26px)] font-semibold leading-none tabular-nums">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-[14px] text-muted" aria-label="Built with">
+          {tags.map((tag) => (
+            <li key={tag} translate="no">
+              #{tag.toLowerCase().replace(/\s+/g, "-")}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a
+            href={primary.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[15px] font-medium text-paper transition-opacity hover:opacity-85"
+          >
+            {primary.label}
+            <PenArrow className="h-4 w-4" />
+          </a>
+          {code && (
+            <a href={code} target="_blank" rel="noopener noreferrer" className={`text-[15px] font-medium ${linkUnderline}`}>
+              View code
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function MoreRow({ project }: { project: MoreProject }) {
+  const { title, icon, kind, description, metric, link } = project;
+  const inner = (
+    <>
+      <ProjectDoodle name={icon} className="h-12 w-12 shrink-0 text-pen transition-transform duration-300 group-hover:-rotate-6" />
+      <span className="min-w-0 flex-1">
+        <span className="block text-[18px] font-semibold leading-snug transition-colors group-hover:text-pen">{title}</span>
+        <span className="mt-0.5 block text-[15.5px] text-muted">
+          {description}
+          {metric && (
+            <>
+              {" "}
+              <span className="highlight whitespace-nowrap font-medium text-ink tabular-nums">{metric}</span>
+            </>
+          )}
+        </span>
+      </span>
+      <span className="font-hand hidden w-52 shrink-0 text-[25px] text-pen lg:block">{kind}</span>
+      <span className="hidden w-24 shrink-0 items-center justify-end gap-1.5 text-[15px] font-medium text-muted transition-colors group-hover:text-pen sm:inline-flex">
+        {link ? (
+          <>
+            {link.label}
+            <PenArrow className="h-4 w-4" />
+          </>
+        ) : (
+          <span className="font-normal">Private</span>
+        )}
+      </span>
+    </>
+  );
+  const row = "group flex items-center gap-5 py-5";
+  return (
+    <li>
+      {link ? (
+        <a href={link.href} target="_blank" rel="noopener noreferrer" className={row}>
+          {inner}
+        </a>
+      ) : (
+        <div className={row}>{inner}</div>
+      )}
+    </li>
+  );
+}
+
+function Work() {
+  return (
+    <section aria-labelledby="work-title" id="work" className="border-t border-line">
+      <div className={`${wrap} py-20 md:py-28`}>
+        <SectionTitle id="work-title" note="with my notes in the margins">
+          Selected work
+        </SectionTitle>
+
+        <div className="flex flex-col gap-24 md:gap-32">
+          {FEATURED.map((project, i) => (
+            <FeaturedCase key={project.title} project={project} flip={i % 2 === 1} />
           ))}
         </div>
-      </section>
 
-      {/* ── MY WORKS ── */}
-      <section className="px-8 pb-20 md:px-14 max-w-[1400px] mx-auto">
-        <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4 mb-12">
-          <h2
-            className="text-black leading-none"
-            style={{ fontSize: "clamp(54px, 8vw, 100px)", fontWeight: 500 }}
-          >
-            My Works
-          </h2>
+        <div className="mt-28 md:mt-36">
+          <h3 className="font-hand text-[clamp(34px,4vw,46px)] leading-none">More projects</h3>
+          <ul className="mt-8 divide-y divide-line border-y border-line">
+            {MORE_PROJECTS.map((project) => (
+              <MoreRow key={project.title} project={project} />
+            ))}
+          </ul>
+          <div className="mt-12 flex justify-center">
+            <a
+              href={LINKS.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-12 items-center gap-2 rounded-full border border-line px-6 font-medium transition-colors hover:border-ink"
+            >
+              Everything else on GitHub
+              <PenArrow className="h-4 w-4" />
+            </a>
+          </div>
         </div>
+      </div>
+    </section>
+  );
+}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <ProjectCard 
-            image={imgSafarly} 
-            title="Safarly"
-            description="AI-powered halal travel planning app with LLM integration for generating prayer-friendly itineraries based on user preferences and destinations"
-            tags={["Next.js", "TypeScript", "Supabase", "PostgreSQL", "LLM"]}
-            bg="white"
-            link="https://safarly.vercel.app"
-          />
-          <ProjectCard 
-            image={imgProject1} 
-            title="Ocular Disease Classification"
-            description="Deep learning pipeline for multi-class ocular disease classification using fundus images and Vision Transformers"
-            tags={["Python", "PyTorch", "Vision Transformers", "Computer Vision", "Medical Imaging"]}
-            link="https://huggingface.co/spaces/0alfajar/Demo-TA-Alfajar"
-          />
-          <ProjectCard 
-            image={imgMultimodal} 
-            title="Multimodal Music Emotion Recognition"
-            description="5-class emotion classification using audio, lyrics, and MIDI data with cross-attention fusion. Achieved 0.6049 accuracy with 0.1728 improvement over baseline"
-            tags={["PyTorch", "ResNet18", "RoBERTa", "EfficientNet", "Multimodal Fusion"]}
-            bg="white"
-            link="https://github.com/afenmarbun/Multi-Modal-MIREX-Tubes-MML"
-          />
-          <ProjectCard 
-            image={imgCaptioning} 
-            title="Indonesian Image Captioning"
-            description="Image captioning system with ResNet101 encoder and LSTM decoder for Indonesian language. Achieved CIDEr score of 0.8738"
-            tags={["PyTorch", "ResNet101", "LSTM", "Word2Vec", "NLP"]}
-            bg="white"
-          />
-          <ProjectCard 
-            image={imgProject2} 
-            title="CURVED - Spinal Disorder Detection"
-            description="AI-based spinal disorder detection system for early screening and diagnosis"
-            tags={["Python", "Deep Learning"]}
-            link="https://github.com/0alfajar/PKM_CURVED" 
-          />
-          <ProjectCard 
-            image={imgProject3} 
-            title="National Library Collaboration Portal"
-            description="Backend system for institutional cooperation management with role-based access control and multi-role workflows"
-            tags={["CodeIgniter 4", "PHP", "PostgreSQL", "REST API"]}
-            link="https://github.com/0alfajar/kerjasama_perpusnas" 
-          />
-          <ProjectCard 
-            image={imgProject4} 
-            title="Hafidz Tracker"
-            description="Full-stack app for tracking and monitoring Quran memorization progress with authentication system"
-            tags={["React", "Python Pyramid", "SQLAlchemy", "JWT"]}
-            link="https://github.com/0alfajar/hafidz_tracker" 
-          />
-        </div>
-
-        <div className="flex justify-center mt-14">
-          <a
-            href="https://github.com/0alfajar"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-2 px-8 py-3 rounded-full border border-[#aeaeae] hover:bg-gray-50 transition-colors"
-            style={{ fontSize: "32px" }}
-          >
-            <span className="w-2.5 h-2.5 rounded-full bg-black inline-block" />
-            <span className="text-black">Explore more</span>
-          </a>
-        </div>
-      </section>
-
-      {/* ── EXPERIENCE ── */}
-      <section className="px-8 pb-20 md:px-14 max-w-[1400px] mx-auto">
-        <h2
-          className="text-black leading-none mb-12"
-          style={{ fontSize: "clamp(54px, 8vw, 100px)", fontWeight: 500 }}
-        >
-          Experience
-        </h2>
-        <div className="flex flex-col gap-10">
-          <div className="border-l-2 border-black/10 pl-6">
-            <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-4">
-              <div>
-                <h3
-                  className="text-black"
-                  style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(32px, 2.5vw, 36px)", fontWeight: 500 }}
-                >
-                  Website Developer - Freelance
-                </h3>
-                <p
-                  className="text-black"
-                  style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(24px, 2vw, 28px)" }}
-                >
-                  Veydar LTD - London, UK - Remote 
+function Experience() {
+  return (
+    <section aria-labelledby="experience-title" id="experience" className="border-t border-line">
+      <div className={`${wrap} py-20 md:py-28`}>
+        <SectionTitle id="experience-title">Experience</SectionTitle>
+        <ol className="relative border-l-2 border-dashed border-line pl-7 md:pl-10">
+          {EXPERIENCE.map((job, i) => (
+            <li key={job.role} className="relative pb-12 last:pb-0">
+              <span
+                aria-hidden="true"
+                className={`absolute -left-[37px] top-2 h-4 w-4 rounded-full border-2 border-paper md:-left-[49px] ${
+                  i === 0 ? "bg-brick" : "bg-line"
+                }`}
+              />
+              <div className="grid gap-2 md:grid-cols-[1fr_auto] md:gap-8">
+                <div>
+                  <h3 className="text-[21px] font-semibold leading-snug">{job.role}</h3>
+                  <p className="text-[16px] text-muted">
+                    {job.org}, {job.place}
+                  </p>
+                </div>
+                <p className="text-[15px] font-medium tabular-nums text-muted md:text-right">
+                  <time>{job.start}</time> – <time>{job.end}</time>
                 </p>
               </div>
-              <span
-                className="text-black"
-                style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(22px, 1.8vw, 26px)" }}
-              >
-                Aug 2026 - Present
-              </span>
-            </div>
-            <p
-              className="text-black leading-relaxed"
-              style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(22px, 1.8vw, 26px)" }}
-            >
-              Developed and maintained company website using WordPress. Handled testing and troubleshooting for website and project deliverables.
-            </p>
-          </div>
+              <p className="mt-3 max-w-[46rem] text-[16.5px]">{job.summary}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
 
-          <div className="border-l-2 border-black/10 pl-6">
-            <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-4">
-              <div>
-                <h3
-                  className="text-black"
-                  style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(32px, 2.5vw, 36px)", fontWeight: 500 }}
-                >
-                  Backend Developer Intern
-                </h3>
-                <p
-                  className="text-black"
-                  style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(24px, 2vw, 28px)" }}
-                >
-                  National Library of the Republic of Indonesia - Jakarta, Indonesia
-                </p>
-              </div>
-              <span
-                className="text-black"
-                style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(22px, 1.8vw, 26px)" }}
-              >
-                Jun 2025 - Jul 2025
-              </span>
-            </div>
-            <p
-              className="text-black leading-relaxed"
-              style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(22px, 1.8vw, 26px)" }}
-            >
-              Developed backend modules for institutional cooperation information system using CodeIgniter 4, including role-based access, submission tracking, and multi-role workflows.
-            </p>
-          </div>
-
-          <div className="border-l-2 border-black/10 pl-6">
-            <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-4">
-              <div>
-                <h3
-                  className="text-black"
-                  style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(32px, 2.5vw, 36px)", fontWeight: 500 }}
-                >
-                  Mathematics Tutorial Assistant
-                </h3>
-                <p
-                  className="text-black"
-                  style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(24px, 2vw, 28px)" }}
-                >
-                  Institut Teknologi Sumatera - Lampung, Indoensia
-                </p>
-              </div>
-              <span
-                className="text-black"
-                style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(22px, 1.8vw, 26px)" }}
-              >
-                Sep 2023 - Dec 2023
-              </span>
-            </div>
-            <p
-              className="text-black leading-relaxed"
-              style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(22px, 1.8vw, 26px)" }}
-            >
-              Taught weekly tutorials on basic math, linear algebra, and calculus to 120 students.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ── CERTIFICATIONS ── */}
-      <section className="px-8 pb-20 md:px-14 max-w-[1400px] mx-auto">
-        <h2
-          className="text-black leading-none mb-10"
-          style={{ fontSize: "clamp(54px, 8vw, 100px)", fontWeight: 500 }}
-        >
-          Certifications
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <a
-            href="https://www.deeplearning.ai/certificates/5302635c-7435-4a47-89de-dbb84bdfaa4e"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border border-black/10 rounded-[24px] p-6 hover:bg-black/5 transition-colors"
-            style={{ textDecoration: "none" }}
-          >
-            <h3
-              className="text-black mb-2"
-              style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(26px, 2.2vw, 30px)", fontWeight: 500 }}
-            >
-              Deep Learning Specialization
-            </h3>
-            <p
-              className="text-black"
-              style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(22px, 1.8vw, 26px)" }}
-            >
-              DeepLearning.AI
-            </p>
-          </a>
-          <a
-            href="https://www.deeplearning.ai/certificates/1afead11-a28b-414d-828e-aba3b36a70e2"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border border-black/10 rounded-[24px] p-6 hover:bg-black/5 transition-colors"
-            style={{ textDecoration: "none" }}
-          >
-            <h3
-              className="text-black mb-2"
-              style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(26px, 2.2vw, 30px)", fontWeight: 500 }}
-            >
-              Mathematics for Machine Learning and Data Science
-            </h3>
-            <p
-              className="text-black"
-              style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(22px, 1.8vw, 26px)" }}
-            >
-              DeepLearning.AI
-            </p>
-          </a>
-          <a
-            href="https://www.deeplearning.ai/certificates/726ddd0e-c572-47ed-9f06-8cb5a6f89f2e"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border border-black/10 rounded-[24px] p-6 hover:bg-black/5 transition-colors"
-            style={{ textDecoration: "none" }}
-          >
-            <h3
-              className="text-black mb-2"
-              style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(26px, 2.2vw, 30px)", fontWeight: 500 }}
-            >
-              Retrieval Augmented Generation
-            </h3>
-            <p
-              className="text-black"
-              style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(22px, 1.8vw, 26px)" }}
-            >
-              DeepLearning.AI
-            </p>
-          </a>
-          <a
-            href="https://hakcipta.dgip.go.id/legal/c/MDk5ZjJjN2JiYjJjYTRhZGI4NDYyYmJkYzNlZTFjMzE="
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border border-black/10 rounded-[24px] p-6 hover:bg-black/5 transition-colors"
-            style={{ textDecoration: "none" }}
-          >
-            <h3
-              className="text-black mb-2"
-              style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(26px, 2.2vw, 30px)", fontWeight: 500 }}
-            >
-              Indonesian IP Registration
-            </h3>
-            <p
-              className="text-black"
-              style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(22px, 1.8vw, 26px)" }}
-            >
-              Neuro-Fuzzy Severity Classification Algorithm • Reg. EC002025169729
-            </p>
-          </a>
-        </div>
-      </section>
-
-      {/* ── CONTACT ── */}
-      <section className="bg-white border-t border-gray-100">
-        <div className="px-8 py-16 md:px-14 max-w-[1400px] mx-auto">
-          <p className="text-black mb-2" style={{ fontFamily: "'JarFont', sans-serif", fontSize: "clamp(28px, 1.2vw, 32px)" }}>
-            That's all for now.
-          </p>
-          <div className="mb-10">
-            <h2 className="text-black leading-tight" style={{ fontSize: "clamp(54px, 6vw, 77px)", fontWeight: 400 }}>
-              Got a project in mind?
-            </h2>
-            <h2 className="text-black leading-tight" style={{ fontSize: "clamp(54px, 6vw, 77px)", fontWeight: 400 }}>
-              Let's talk
-            </h2>
-          </div>
-          <div className="w-full h-px bg-black mb-10" />
-          <div className="flex flex-col sm:flex-row gap-10">
-            <div>
-              <p className="text-[#7e7e7e] mb-1" style={{ fontSize: "28px" }}>Email:</p>
+function Certificates() {
+  return (
+    <section aria-labelledby="certificates-title" id="certificates" className="border-t border-line">
+      <div className={`${wrap} py-20 md:py-28`}>
+        <SectionTitle id="certificates-title">Certificates</SectionTitle>
+        <ul className="divide-y divide-line border-y border-line">
+          {CERTIFICATES.map((cert) => (
+            <li key={cert.href}>
               <a
-                href="mailto:alfajardev@gmail.com"
-                className="text-black hover:opacity-70 transition-opacity"
-                style={{ fontSize: "clamp(32px, 1.8vw, 40px)", textDecoration: "none" }}
-              >
-                alfajardev@gmail.com
-              </a>
-            </div>
-            <div>
-              <p className="text-[#7e7e7e] mb-1" style={{ fontSize: "28px" }}>Github:</p>
-              <a
-                href="https://github.com/0alfajar"
+                href={cert.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-black hover:opacity-70 transition-opacity"
-                style={{ fontSize: "clamp(32px, 1.8vw, 40px)", textDecoration: "none" }}
+                className="group grid gap-1 py-6 transition-colors sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8"
               >
-                0alfajar
+                <span>
+                  <span className="block text-[19px] font-semibold leading-snug group-hover:text-pen">{cert.title}</span>
+                  <span className="block text-[15px] text-muted">{cert.issuer}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-[15px] font-medium text-muted group-hover:text-pen">
+                  View credential
+                  <PenArrow className="h-4 w-4" />
+                </span>
               </a>
-            </div>
-            <div>
-              <p className="text-[#7e7e7e] mb-1" style={{ fontSize: "28px" }}>LinkedIn:</p>
-              <a
-                href="https://linkedin.com/in/0alfajar"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-black hover:opacity-70 transition-opacity"
-                style={{ fontSize: "clamp(32px, 1.8vw, 40px)", textDecoration: "none" }}
-              >
-                0alfajar
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
 
+function Contact() {
+  return (
+    <section aria-labelledby="contact-title" id="contact" className="border-t border-line bg-paper-2">
+      <div className={`${wrap} py-24 md:py-32`}>
+        <p className="font-hand text-[30px] text-pen">that’s all for now.</p>
+        <h2 id="contact-title" className="font-hand mt-3 text-[clamp(52px,8vw,104px)] leading-[1]">
+          Got a project in mind?
+          <br />
+          <span className="relative inline-block">
+            Let’s talk.
+            <Scribble className="absolute -bottom-3 left-0 h-4 w-full text-brick" />
+          </span>
+        </h2>
+        <p className="mt-10 max-w-[34rem] text-[18px] text-muted">
+          I’m open to ML engineering roles, research collaborations and freelance builds. Email is the
+          quickest way to reach me.
+        </p>
 
+        <a
+          href={`mailto:${LINKS.email}`}
+          className="mt-8 inline-flex h-14 items-center rounded-full bg-ink px-7 text-[17px] font-medium text-paper transition-opacity hover:opacity-85"
+        >
+          {LINKS.email}
+        </a>
+
+        <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-[16px]">
+          <li>
+            <a href={LINKS.github} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1.5 font-medium ${linkUnderline}`}>
+              GitHub
+              <PenArrow className="h-4 w-4" />
+            </a>
+          </li>
+          <li>
+            <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1.5 font-medium ${linkUnderline}`}>
+              LinkedIn
+              <PenArrow className="h-4 w-4" />
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export default function App() {
+  return (
+    <div id="top" className="min-h-screen">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+      >
+        Skip to content
+      </a>
+      <Header />
+      <main id="main">
+        <Hero />
+        <About />
+        <Work />
+        <Experience />
+        <Certificates />
+        <Contact />
+      </main>
+      <footer className={`${wrap} flex flex-wrap items-center justify-between gap-3 py-8 text-[14px] text-muted`}>
+        <p>© {new Date().getFullYear()} Alfajar</p>
+        <p className="font-hand text-[24px]">written in my own handwriting</p>
+      </footer>
     </div>
   );
 }

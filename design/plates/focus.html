@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="plate.css">
+<style>
+  .icon { position:absolute; width:96px; height:96px; left:90px; top:90px; }
+</style></head>
+<body>
+  <div class="win" id="pause" style="left:120px; top:200px; width:640px">
+    <div class="bar"><i></i><i></i><i></i><span>youtube.com/shorts</span></div>
+    <img class="shot" src="assets/focus-pause.png" style="width:600px; margin:16px 20px 18px">
+  </div>
+  <div class="win" id="popup" style="left:820px; top:120px; width:440px">
+    <img class="shot" src="assets/focus-popup.png">
+  </div>
+  <div class="note" id="n1" style="left:130px; top:70px; width:700px">a calm 10-second pause before the feed</div>
+  <div class="mark" id="q" style="position:absolute; left:205px; top:375px; width:330px; height:44px"></div>
+  <div class="note" id="n3" style="left:1300px; top:300px; width:270px">one daily budget for all short videos</div>
+  <div class="note" id="n2" style="left:860px; top:730px; width:640px; color:var(--ink)"><span class="hl">no account, no tracking</span>
+    <div style="font-size:34px; color:var(--pen); margin-top:6px">everything stays in your browser</div></div>
+
+  <script src="plate.js"></script>
+  <script>
+    annotate(() => {
+      arrow("#n1", "#q", { from: "b", to: "t", bend: 0.2, gap: 12 });
+      arrow("#n3", "#popup", { from: "b", to: "r", bend: -0.35, gap: 16 });
+    });
+  </script>
+</body></html>

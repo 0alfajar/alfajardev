@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="plate.css">
+<style>
+  .card { position:absolute; background:#fff; border-radius:16px; outline:1px solid rgba(0,0,0,.07);
+          box-shadow:0 20px 40px -24px rgba(0,0,0,.3); padding:22px 28px; width:380px; }
+  .card small { display:block; font-size:19px; color:var(--muted); }
+  .card b { display:block; font-size:32px; font-weight:600; margin-top:4px; }
+  .card span { display:block; font-size:22px; color:var(--muted); margin-top:2px; font-variant-numeric:tabular-nums; }
+  .student { outline:3px solid var(--ink); }
+</style></head>
+<body>
+  <div class="card" id="teacher" style="left:90px; top:150px">
+    <small>Teacher</small><b>ConvNeXt-Base</b><span>87.6M parameters</span></div>
+  <div class="card student" id="student" style="left:90px; top:560px">
+    <small>Student</small><b>DeiT-Tiny</b><span>5.5M parameters</span></div>
+  <div class="note" id="kd" style="left:330px; top:375px; width:300px">knowledge distillation token</div>
+
+  <div class="win" id="cm" style="left:690px; top:110px; width:820px">
+    <div class="bar"><i></i><i></i><i></i><span>confusion matrix · ODIR test set</span></div>
+    <img class="shot" src="assets/deit-confusion.png" style="width:760px; margin:18px 30px 22px">
+  </div>
+  <div class="note" id="n2" style="left:110px; top:810px; width:520px; color:var(--ink)"><span class="hl">73.74 percent accuracy</span>
+    <div style="font-size:34px; color:var(--pen); margin-top:6px">6 eye conditions, same inference cost</div></div>
+
+  <script src="plate.js"></script>
+  <script>
+    annotate(() => {
+      arrow("#teacher", "#student", { from: "b", to: "t", bend: 0.22, gap: 16 });
+    });
+  </script>
+</body></html>

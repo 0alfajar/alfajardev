@@ -1,16 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Alfajar | AI/ML Engineer &amp; Software Developer</title>
+    <meta
+      name="description"
+      content="Alfajar is an AI/ML engineer and software developer building computer vision models and RAG systems, plus the backends that serve them. See projects, experience and certificates."
+    />
+    <link rel="canonical" href="https://alfajardev.vercel.app/" />
+    <meta name="author" content="Alfajar" />
+    <meta name="theme-color" content="#ffffff" />
 
-  <!DOCTYPE html>
-  <html lang="en">
-    <head>
-      <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>Hi!, I'm Alfajar</title>
-      <style>html, body { height: 100%; margin: 0; } #root { height: 100%; }</style>
-    </head>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://alfajardev.vercel.app/" />
+    <meta property="og:title" content="Alfajar | AI/ML Engineer & Software Developer" />
+    <meta
+      property="og:description"
+      content="Computer vision models and RAG systems, plus the backends that serve them."
+    />
+    <meta property="og:image" content="https://alfajardev.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Crayon illustration of Alfajar next to the text: Hi, I’m Alfajar. AI/ML Engineer & Software Developer" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-    <body>
-      <div id="root"></div>
-      <script type="module" src="/src/main.tsx"></script>
-    </body>
-  </html>
-  
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Alfajar",
+        "url": "https://alfajardev.vercel.app/",
+        "image": "https://alfajardev.vercel.app/og.png",
+        "jobTitle": "AI/ML Engineer & Software Developer",
+        "email": "mailto:alfajardev@gmail.com",
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Institut Teknologi Sumatera" },
+        "knowsAbout": ["Machine Learning", "Computer Vision", "Vision Transformers", "Multimodal Learning", "Retrieval-Augmented Generation", "Backend Development"],
+        "sameAs": ["https://github.com/0alfajar", "https://www.linkedin.com/in/0alfajar/"]
+      }
+    </script>
+
+    <!-- Apply saved or system theme before first paint to avoid a flash -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (dark) {
+            document.documentElement.classList.add("dark");
+            document.querySelector('meta[name="theme-color"]').setAttribute("content", "#191816");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="font-family: sans-serif; padding: 24px">
+        Alfajar, AI/ML engineer &amp; software developer. Contact: alfajardev@gmail.com
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

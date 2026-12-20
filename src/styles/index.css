@@ -1,12 +1,137 @@
 @import './fonts.css';
 @import './tailwind.css';
-@import './theme.css';
 
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+/*
+  Palette is lifted from the crayon illustration in the hero:
+  butter = skin tone (used as highlighter), brick = shirt (crayon marks),
+  pen = blue ballpoint (links and margin notes).
+*/
+:root {
+  --paper: #ffffff;
+  --paper-2: #f7f6f2;
+  --ink: #000000;
+  --muted: #5b5b5b;
+  --line: #e4e2dc;
+  --butter: #fbefa6;
+  --brick: #b5704e;
+  --pen: #2b4acb;
+  color-scheme: light;
 }
 
-.animate-marquee {
-  animation: marquee 25s linear infinite;
+.dark {
+  --paper: #191816;
+  --paper-2: #22201d;
+  --ink: #f4f2ec;
+  --muted: #a8a49b;
+  --line: #34312c;
+  --butter: #6b5f1f;
+  --brick: #d58c68;
+  --pen: #9aacff;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-butter: var(--butter);
+  --color-brick: var(--brick);
+  --color-pen: var(--pen);
+  --font-hand: 'JarFont', 'Comic Neue', cursive;
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    touch-action: manipulation;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  section[id] {
+    scroll-margin-top: 88px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--pen);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--butter);
+    color: var(--ink);
+  }
+}
+
+/* Highlighter stroke behind important numbers */
+.highlight {
+  background: linear-gradient(
+    100deg,
+    transparent 0.2em,
+    var(--butter) 0.3em,
+    var(--butter) calc(100% - 0.3em),
+    transparent calc(100% - 0.15em)
+  );
+  background-size: 100% 70%;
+  background-position: 0 70%;
+  background-repeat: no-repeat;
+  padding: 0 0.25em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Masking tape on the portrait */
+.tape {
+  position: absolute;
+  width: 112px;
+  height: 30px;
+  background: color-mix(in srgb, var(--butter) 70%, transparent);
+  border-left: 2px dashed color-mix(in srgb, var(--paper) 60%, transparent);
+  border-right: 2px dashed color-mix(in srgb, var(--paper) 60%, transparent);
+}
+
+/* The one orchestrated motion: doodles draw themselves once on load */
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.9s ease-out 0.5s forwards;
+}
+.draw-late {
+  animation-delay: 1.3s;
+  animation-duration: 0.35s;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
