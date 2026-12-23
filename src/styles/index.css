@@ -121,6 +121,25 @@
   }
 }
 
+/* The portrait is a door to the 3D desk: it leans in on hover and fidgets while loading */
+.poke {
+  transition: transform 0.3s ease;
+}
+.poke:hover {
+  transform: rotate(-1.5deg) scale(1.02);
+}
+.poke-loading {
+  animation: fidget 0.5s ease-in-out infinite;
+}
+@keyframes fidget {
+  25% {
+    transform: rotate(-1.2deg);
+  }
+  75% {
+    transform: rotate(1.2deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -128,6 +147,12 @@
   .draw {
     animation: none;
     stroke-dashoffset: 0;
+  }
+  .poke-loading {
+    animation: none;
+  }
+  .poke:hover {
+    transform: none;
   }
   *,
   *::before,

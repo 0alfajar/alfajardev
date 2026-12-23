@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import portrait from "../imports/Home/portrait.webp";
 import {
   CERTIFICATES,
@@ -84,7 +84,71 @@ function Header() {
   );
 }
 
+/**
+ * Pressing the portrait opens the 3D desk. The scene (and three.js) is only
+ * downloaded at that point. `#desk` in the URL makes the browser's Back button leave it.
+ */
+function useDesk() {
+  const [state, setState] = useState<"idle" | "loading" | "open" | "error">("idle");
+  const picture = useRef<HTMLImageElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const busy = useRef(false);
+  const destroy = useRef<(() => void) | null>(null);
+
+  const leave = useCallback(() => {
+    if (location.hash === "#desk") history.back();
+  }, []);
+
+  const start = useCallback(async () => {
+    if (busy.current) return;
+    busy.current = true;
+    setState("loading");
+    const page = document.getElementById("root")!;
+    try {
+      const { openDesk } = await import("../desk");
+      const box = picture.current?.getBoundingClientRect();
+      const visible = box && box.width > 0 && box.bottom > 0 && box.top < innerHeight;
+      const close = await openDesk({ from: visible ? box : undefined, onExit: leave });
+      destroy.current = close;
+      if (location.hash !== "#desk") history.pushState(null, "", "#desk");
+      page.inert = true;
+      document.documentElement.style.overflow = "hidden";
+      setState("open");
+    } catch (error) {
+      console.error(error);
+      busy.current = false;
+      if (location.hash === "#desk") history.replaceState(null, "", location.pathname);
+      setState("error");
+    }
+  }, [leave]);
+
+  useEffect(() => {
+    const sync = () => {
+      if (location.hash === "#desk") return void start();
+      if (!destroy.current) return;
+      destroy.current();
+      destroy.current = null;
+      busy.current = false;
+      document.getElementById("root")!.inert = false;
+      document.documentElement.style.overflow = "";
+      setState("idle");
+      button.current?.focus({ preventScroll: true });
+    };
+    if (location.hash === "#desk") {
+      // Opened from a link: put the plain page underneath so leaving lands on it
+      history.replaceState(null, "", location.pathname);
+      history.pushState(null, "", "#desk");
+      void start();
+    }
+    addEventListener("popstate", sync);
+    return () => removeEventListener("popstate", sync);
+  }, [start]);
+
+  return { state, start, picture, button };
+}
+
 function Hero() {
+  const desk = useDesk();
   return (
     <section aria-labelledby="hero-title" className={`${wrap} pt-12 pb-32 md:pt-20 md:pb-36`}>
       <div className="grid items-center gap-14 md:grid-cols-[1.15fr_1fr] md:gap-10">
@@ -121,20 +185,33 @@ function Hero() {
           <div className="relative rotate-[1.5deg] rounded-[6px] bg-white p-3 shadow-[0_1px_0_rgba(0,0,0,0.04),0_18px_40px_-18px_rgba(0,0,0,0.25)] ring-1 ring-black/5">
             <span className="tape -top-3 left-6 -rotate-[8deg]" aria-hidden="true" />
             <span className="tape -top-3 right-6 rotate-[6deg]" aria-hidden="true" />
-            <img
-              src={portrait}
-              width={720}
-              height={680}
-              alt="Crayon illustration of Alfajar smiling, wearing a brown t-shirt"
-              fetchPriority="high"
-              decoding="async"
-              className="block h-auto w-full"
-            />
+            <button
+              ref={desk.button}
+              type="button"
+              onClick={desk.start}
+              aria-label="Open my 3D desk"
+              aria-busy={desk.state === "loading"}
+              className={`poke block w-full cursor-pointer ${desk.state === "loading" ? "poke-loading" : ""}`}
+            >
+              <img
+                ref={desk.picture}
+                src={portrait}
+                width={720}
+                height={680}
+                alt="Crayon illustration of Alfajar smiling, wearing a brown t-shirt"
+                fetchPriority="high"
+                decoding="async"
+                className="block h-auto w-full"
+              />
+            </button>
           </div>
 
           <figcaption className="pointer-events-none">
             <span className="font-hand absolute -left-2 top-[6%] -rotate-[6deg] text-[30px] leading-tight text-pen sm:-left-16 md:-left-24">
               that’s me!
+              <span className="block text-[22px]" role="status">
+                {desk.state === "loading" ? "hold on..." : desk.state === "error" ? "3D didn’t load" : "psst, poke me"}
+              </span>
             </span>
             <ShortArrow className="absolute left-10 top-[12%] w-16 -scale-x-100 rotate-[-12deg] text-pen sm:left-0 md:-left-4" />
 
